@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: employee_menagement_api
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB.USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: ${DB_DRIVER}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

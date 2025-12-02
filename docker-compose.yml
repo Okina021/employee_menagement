@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres
+    container_name: postgres_employee_menagement
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: employee_menagement
+    ports:
+      - "5432:5432"
+    networks:
+      - private_network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_employee_menagement
+    environment:
+      PGADMIN_DEFAULT_EMAIL: gustavo.amaral2310@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: 1234
+    ports:
+      - "15432:80"
+    networks:
+     - private_network
+
+networks:
+  private_network:
+
+volumes:
+  postgres_data:
